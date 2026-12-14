@@ -75,6 +75,20 @@ Console.WriteLine("   >>>  Итоговый список дел:  <<<");
 PrintTasks(tasks);
 
 
+
+//Самостоятельное задание
+Console.Write("Введите название задач: ");
+string searchTitle1 = Console.ReadLine() ?? "";
+int matches = CountTask(tasks, searchTitle1);
+Console.WriteLine($"Количество совпадений: {matches}");
+
+List<string> checkList = new List<string> { "Код", "Тест", "Код" };
+Console.WriteLine($"Проверка 'Код': {CountTask(checkList, "Код")}");
+Console.WriteLine($"Проверка 'код': {CountTask(checkList, "код")}");
+Console.WriteLine($"Проверка 'План': {CountTask(checkList, "План")}");
+Console.WriteLine($"Пустой список: {CountTask(new List<string>(), "Код")}");
+
+
 bool RemoveTaskAtSafe(List<string> tasks, int index)
 {
     if (index < 0 || index >= tasks.Count)
@@ -106,4 +120,17 @@ void PrintTasks(List<string> tasks)
     {
         Console.WriteLine($"{i}: {tasks[i]}");
     }
+}
+
+int CountTask(List<string> tasks, string title)
+{
+    int count = 0;
+    for (int i = 0; i < tasks.Count; i++)
+    {
+        if (tasks[i] == title)
+        {
+            count++;
+        }
+    }
+    return count;
 }
